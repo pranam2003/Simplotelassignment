@@ -1,0 +1,127 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+
+.navbar {
+  background: #888;
+  padding: 20px;
+}
+
+.navbar nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.navbar a.active {
+  color: yellow;
+}
+
+/* MAIN LAYOUT */
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 30px;
+  background: #f4fbff;
+}
+
+/* IMAGES */
+.image-box {
+  width: 100%;
+}
+
+.image-box img {
+  width: 100%;
+  height: auto;              /* FIX: prevent shrinking */
+  display: block;
+  object-fit: cover;
+}
+
+/* ORANGE SECTION */
+.content-box {
+  background: #ff8650;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.card {
+  background: #888;
+  color: #fff;
+  padding: 25px;
+  width: 100%;               
+  max-width: 350px;
+}
+
+.card h2 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  margin-bottom: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;     /* FIX: prevent text overflow */
+}
+
+.card button {
+  padding: 6px 15px;
+  border: none;
+  cursor: pointer;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .content-box {
+    grid-column: span 2;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  /* NAVBAR becomes vertical block (like your screenshot) */
+  .navbar nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  /* Stack everything – NO shrinking */
+  .container {
+    grid-template-columns: 1fr;
+    padding: 4vw;
+    gap: 4vw;
+    
+  }
+  .container .image-box{
+    gap:1vw;
+  }
+  .image-box img {
+    height: 50vw;
+    width: 45vw;            /* CRITICAL FIX */
+  }
+
+  .content-box {
+    padding: 20px;
+  }
+
+  .card {
+    max-width: 100%;
+  }
+}
